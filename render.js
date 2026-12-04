@@ -148,7 +148,34 @@
     media.appendChild(card);
   });
 
+  // ---------- pre-order packages ----------
+  var pk = document.getElementById("packages");
+  (window.PREORDER || []).forEach(function (p) {
+    var card = el("article", "package" + (p.featured ? " featured" : "") + (p.mega ? " mega" : ""));
+    var items = (p.includes || []).map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("");
+    var body = "Hi! I'd like to pre-order Stand Strong.\n\n" +
+      "ITEM: " + p.name + " (" + p.price + " each)\n" +
+      "QUANTITY: 1\n" +
+      "YOUR NAME: \n" +
+      "POSTAL ADDRESS (for vinyl/CD): \n" +
+      "DATE PAID: \n" +
+      "PAID BY: PayID\n" +
+      "SEND ME NEWS OF EVENTS AND RELEASES: Yes / No\n";
+    var href = p.link || ("mailto:" + email + "?subject=" + encodeURIComponent("PRE-ORDER: " + p.name) + "&body=" + encodeURIComponent(body));
+    var btn = '<a class="btn" href="' + esc(href) + '"' + (p.link ? ' target="_blank" rel="noopener"' : "") + '>Pre-order</a>';
+    card.innerHTML = (p.featured ? '<span class="ribbon">Most popular</span>' : "") +
+      '<h3>' + esc(p.name) + '</h3><p class="price">' + esc(p.price) + "</p>" +
+      '<ul class="star-list">' + items + "</ul>" + btn;
+    pk.appendChild(card);
+  });
+
+  document.querySelectorAll("[data-payid]").forEach(function (s) { s.textContent = window.PAYID || email; });
+
   // ---------- email ----------
+  document.querySelectorAll("[data-email-plain]").forEach(function (a) {
+    a.href = "mailto:" + email + "?subject=" + encodeURIComponent("Stand Strong pre-order");
+    if (a.hasAttribute("data-email-show")) a.textContent = email;
+  });
   var cb = document.getElementById("commission-btn");
   if (cb) cb.href = "mailto:" + email + "?subject=" + encodeURIComponent("Commission enquiry");
   document.querySelectorAll("[data-email]").forEach(function (a) {

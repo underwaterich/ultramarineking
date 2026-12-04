@@ -78,3 +78,70 @@ var MEDIA = [
 
 /* Your contact email. Used for the contact link and the Enquire/Commission buttons. */
 var EMAIL = "ultramarinekingpb29@gmail.com";
+
+/* ---------------- PRE-ORDER: STAND STRONG ----------------
+   Each "Pre-order" button opens an email to you with the order already filled in.
+   PAYID is shown on the site as the way to pay.
+   (Optional: if you ever set up an online order form or payment page,
+   paste its address into link: "" for that package and the button will go there instead.) */
+var PAYID = "ultramarinekingpb29@gmail.com";
+var PREORDER = [
+  {
+    name: "CD",
+    price: "$35",
+    link: "",
+    includes: [
+      "1 copy of Stand Strong on CD",
+      "Free entry into the album launch party"
+    ]
+  },
+  {
+    name: "Vinyl",
+    price: "$80",
+    link: "",
+    includes: [
+      "1 hand-numbered vinyl record",
+      "1 piece of original, handmade artwork",
+      "A personalised message from me",
+      "Free entry into the album launch party"
+    ]
+  },
+  {
+    name: "Vinyl ×2",
+    price: "$150",
+    link: "",
+    includes: [
+      "2 hand-numbered vinyl records",
+      "1 piece of original, handmade artwork",
+      "1 copy of Stand Strong on CD",
+      "A personalised message from me",
+      "Free entry into the album launch party for two"
+    ]
+  },
+  {
+    name: "Vinyl 2.0",
+    price: "$150",
+    link: "",
+    includes: [
+      "A personal video of me performing 4 songs from the album, with the stories of how they were written and recorded",
+      "1 hand-numbered vinyl record",
+      "1 piece of original, handmade artwork",
+      "1 copy of Stand Strong on CD",
+      "A personalised message from me",
+      "Free entry into the album launch party"
+    ]
+  },
+  {
+    name: "Ultra Mega Busting-to-Support-Artists Super Pack",
+    price: "$700",
+    link: "",
+    mega: true,
+    includes: [
+      "A 40 × 40 cm original oil painting, painted especially for you (allow 7 months, as oil paint takes time to dry)",
+      "2 hand-numbered vinyl records",
+      "1 copy of Stand Strong on CD",
+      "A personalised message from me",
+      "Free entry into the album launch party for two"
+    ]
+  }
+];

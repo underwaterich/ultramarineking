@@ -8,14 +8,16 @@
 /* ---------------- RELEASED MUSIC ----------------
    Cover images go in assets/albums/, song files in assets/audio/.
    Leave a link as "" if it doesn't exist. Its button just won't show.
-   A track with file: "" is listed but not playable. */
+   A track with file: "" is listed but not playable.
+   label is the small line above the title, e.g. "Out now · 2027" or "From the archive". */
 var ALBUMS = [
   {
     title: "Wake The Children",
-    year: "2026",
+    year: "2005",
     type: "EP",
+    label: "From the archive · Recorded 2005",
     cover: "assets/albums/wake-the-children.jpg",
-    blurb: "",
+    blurb: "Songs I wrote and recorded back in 2005, finally out in the world. This is earlier music, not the new album. Stand Strong is coming soon.",
     links: {
       everywhere: "https://distrokid.com/hyperfollow/ultramarineking/wake-the-children",
       spotify: "https://open.spotify.com/album/0aQdAxSqHBbZp9XC624hUz",

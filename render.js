@@ -27,7 +27,7 @@
     card.innerHTML =
       '<img class="album-cover" src="' + esc(a.cover) + '" alt="' + esc(a.title) + ' cover" loading="lazy">' +
       '<div class="album-info">' +
-        '<p class="eyebrow">Out now · ' + esc([a.type, a.year].filter(Boolean).join(" · ")) + "</p>" +
+        '<p class="eyebrow">' + esc(a.label || ("Out now · " + [a.type, a.year].filter(Boolean).join(" · "))) + "</p>" +
         '<h3 class="gold-script">' + esc(a.title) + "</h3>" +
         (a.blurb ? "<p>" + esc(a.blurb) + "</p>" : "") +
         '<ol class="player"></ol>' +

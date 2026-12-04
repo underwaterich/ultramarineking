@@ -54,12 +54,37 @@
     </ul>
   </div>
   <ol class="how">
-    <li><span class="step">1</span><div><b>Choose your package below and press Pre-order.</b> An email opens with your order already filled in. Add your name and address, and send it.</div></li>
+    <li><span class="step">1</span><div><b>Choose your package below and press Pre-order.</b> Fill in the short order form and send it.</div></li>
     <li><span class="step">2</span><div><b>Pay by PayID</b> to <b class="payid" data-payid></b>, using your name as the reference.</div></li>
     <li><span class="step">3</span><div><b>That's it.</b> I'll confirm your order and your vinyl number by email.</div></li>
   </ol>
   <div id="packages" class="packages"></div>
-  <p class="small-print">Email button not opening? Just write to <a data-email-plain href="#" data-email-show></a> with the package you'd like, your name and your address. Need my bank details instead of PayID? Ask in your email.</p>
+
+  <form id="order" class="order-form" action="https://formsubmit.co/ultramarinekingpb29@gmail.com" method="POST">
+    <h3 class="gold-script">Your order</h3>
+    <input type="hidden" name="_subject" value="New Stand Strong pre-order">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="order-next" value="">
+    <input type="hidden" name="_autoresponse" id="order-autoresponse" value="">
+    <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+    <div class="row">
+      <label>Package<select name="Package" id="order-package" required></select></label>
+      <label class="narrow">Quantity<input type="number" name="Quantity" min="1" value="1" required></label>
+    </div>
+    <div class="row">
+      <label>Your name<input type="text" name="Name" required autocomplete="name"></label>
+      <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <label>Postal address (for vinyl and CDs)<textarea name="Postal address" rows="2" autocomplete="street-address"></textarea></label>
+    <div class="row">
+      <label>Date you paid (or will pay)<input type="date" name="Date paid"></label>
+      <label>Send me news of events and releases<select name="News"><option>Yes please</option><option>No thanks</option></select></label>
+    </div>
+    <button class="btn btn-big" type="submit">Send my order</button>
+    <p class="form-note">After you send this, pay by PayID to <b data-payid></b> using your name as the reference. You'll get an email with these details too.</p>
+  </form>
+  <p class="small-print">Questions, or need bank details instead of PayID? Use the message form at the bottom of the page, or write to <b>ultramarinekingpb29@gmail.com</b>.</p>
 </section>
 
 <!-- ============ MUSIC (filled in from content.js) ============ -->
@@ -143,8 +168,8 @@
   <div id="art-grid" class="art-grid"></div>
   <div class="commission">
     <h3 class="gold-script">Commissions</h3>
-    <p>I paint portraits and personal pieces to order: people, pets, the moments that matter to you. Every commission is different, so size, style and price are worked out together.</p>
-    <a class="btn" id="commission-btn" href="#">Ask about a commission</a>
+    <p>I paint personal pieces to order: content to be arranged by consultation to make a piece that is personal to you and your space. Every commission is different, so size, style and price are worked out together.</p>
+    <a class="btn" href="#contact" data-topic="Commission enquiry">Ask about a commission</a>
   </div>
 </section>
 
@@ -160,7 +185,26 @@
   <div class="stars" data-count="6"></div>
   <h2 class="gold-script">Say hello</h2>
   <p class="lead">Gigs, commissions, or just to say hi.</p>
-  <p><a class="contact" data-email href="#"></a></p>
+  <form id="message" class="contact-form" action="https://formsubmit.co/ultramarinekingpb29@gmail.com" method="POST">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="message-next" value="">
+    <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+    <div class="row">
+      <label>Your name<input type="text" name="Name" required autocomplete="name"></label>
+      <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <label>About<select name="_subject" id="message-topic">
+      <option>Hello from the website</option>
+      <option>Commission enquiry</option>
+      <option>Artwork enquiry</option>
+      <option>Gig or booking</option>
+      <option>Pre-order question</option>
+    </select></label>
+    <label>Message<textarea name="Message" rows="4" required></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+  </form>
+  <p class="contact-plain">Or email <b>ultramarinekingpb29@gmail.com</b></p>
   <img class="signature signature-light" src="assets/signature.png" alt="">
   <p class="legal">℗ 2026 Ultramarine King sound recording<br>© 2026 Ultramarine King artwork and packaging</p>
 </footer>

@@ -101,7 +101,7 @@
       : '<span class="badge">Not for sale</span>';
     var details = [w.medium, w.size, w.year].filter(Boolean).map(esc).join(" · ");
     var enquire = status === "available" && email
-      ? '<a class="enquire" href="mailto:' + esc(email) + "?subject=" + encodeURIComponent("Enquiry: " + (w.title || "artwork")) + '">Enquire</a>' : "";
+      ? '<a class="enquire" href="#contact" data-topic="Artwork enquiry">Enquire</a>' : "";
     var card = el("figure", "art-card");
     card.innerHTML =
       '<button class="art-img" aria-label="View ' + esc(w.title) + ' larger"><img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy"></button>' +
@@ -153,16 +153,8 @@
   (window.PREORDER || []).forEach(function (p) {
     var card = el("article", "package" + (p.featured ? " featured" : "") + (p.mega ? " mega" : ""));
     var items = (p.includes || []).map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("");
-    var body = "Hi! I'd like to pre-order Stand Strong.\n\n" +
-      "ITEM: " + p.name + " (" + p.price + " each)\n" +
-      "QUANTITY: 1\n" +
-      "YOUR NAME: \n" +
-      "POSTAL ADDRESS (for vinyl/CD): \n" +
-      "DATE PAID: \n" +
-      "PAID BY: PayID\n" +
-      "SEND ME NEWS OF EVENTS AND RELEASES: Yes / No\n";
-    var href = p.link || ("mailto:" + email + "?subject=" + encodeURIComponent("PRE-ORDER: " + p.name) + "&body=" + encodeURIComponent(body));
-    var btn = '<a class="btn" href="' + esc(href) + '"' + (p.link ? ' target="_blank" rel="noopener"' : "") + '>Pre-order</a>';
+    var href = p.link || "#order";
+    var btn = '<a class="btn" href="' + esc(href) + '"' + (p.link ? ' target="_blank" rel="noopener"' : ' data-package="' + esc(p.name + " (" + p.price + ")") + '"') + '>Pre-order</a>';
     card.innerHTML = (p.featured ? '<span class="ribbon">Most popular</span>' : "") +
       '<h3>' + esc(p.name) + '</h3><p class="price">' + esc(p.price) + "</p>" +
       '<ul class="star-list">' + items + "</ul>" + btn;
@@ -170,6 +162,28 @@
   });
 
   document.querySelectorAll("[data-payid]").forEach(function (s) { s.textContent = window.PAYID || email; });
+
+  // ---------- order + message forms ----------
+  var sel = document.getElementById("order-package");
+  (window.PREORDER || []).forEach(function (p) {
+    var o = document.createElement("option"); o.textContent = p.name + " (" + p.price + ")"; sel.appendChild(o);
+  });
+  document.querySelectorAll("[data-package]").forEach(function (b) {
+    b.addEventListener("click", function () { sel.value = b.getAttribute("data-package"); });
+  });
+  var topic = document.getElementById("message-topic");
+  document.querySelectorAll("[data-topic]").forEach(function (b) {
+    b.addEventListener("click", function () { topic.value = b.getAttribute("data-topic"); });
+  });
+  var base = location.href.split("#")[0].split("?")[0].replace(/index\.html$/, "");
+  document.getElementById("order-next").value = base + "thanks.html?order";
+  document.getElementById("message-next").value = base + "thanks.html";
+  document.getElementById("order-autoresponse").value =
+    "Thank you so much for pre-ordering STAND STRONG. You are wonderful! You are magnificent! YOU make art come alive!\n\n" +
+    "To finish your pre-order, please pay by PayID to " + (window.PAYID || email) + " using your name as the reference.\n\n" +
+    "Vinyl records are hand-numbered in the order they're sold, and I'll confirm your number by email. " +
+    "If I don't reach my pre-order target by August 2027, everyone will be refunded in full.\n\n" +
+    "With love,\nUltramarine King";
 
   // ---------- email ----------
   document.querySelectorAll("[data-email-plain]").forEach(function (a) {

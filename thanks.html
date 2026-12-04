@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultramarine King — Stand Strong</title>
+<meta name="description" content="Stand Strong, the debut album from Ultramarine King. Eleven songs recorded at Capel Sound Studios, 2026.">
+<meta property="og:title" content="Ultramarine King — Stand Strong">
+<meta property="og:description" content="Eleven songs. Recorded, mixed and mastered at Capel Sound Studios, 2026.">
+<meta property="og:image" content="assets/cover-small.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="paint thanks">
+  <div class="stars" data-count="10"></div>
+  <div class="thanks-inner">
+    <h1 class="gold-script">Thank you!</h1>
+    <p class="lead" id="thanks-msg">Your message is on its way to me.</p>
+    <div id="thanks-order" hidden>
+      <p>You're wonderful. You're magnificent. You make art come alive.</p>
+      <p><b>To finish your pre-order, pay by PayID to<br><span class="payid-big" data-payid></span></b><br>using your name as the reference.</p>
+      <p>I'll confirm your order and your vinyl number by email.</p>
+    </div>
+    <a class="btn" href="index.html">Back to the site</a>
+  </div>
+</section>
+<script src="content.js"></script>
+<script>
+  if (location.search.indexOf("order") > -1) {
+    document.getElementById("thanks-order").hidden = false;
+    document.getElementById("thanks-msg").textContent = "Your pre-order of Stand Strong has been sent.";
+  }
+  document.querySelectorAll("[data-payid]").forEach(function (s) { s.textContent = window.PAYID; });
+</script>
+<script src="stars.js"></script>
+</body>
+</html>

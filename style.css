@@ -277,3 +277,24 @@ footer { text-align: center; border-top: 2px solid rgba(217,166,58,.5); }
 .step { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: linear-gradient(180deg, #f6dc8c 0%, #e0ae45 55%, #c48f2c 100%); }
 .payid { word-break: break-all; }
 @media (max-width: 820px) { .how { grid-template-columns: 1fr; } }
+
+/* ---------- forms ---------- */
+.order-form, .contact-form { max-width: 760px; margin: 3rem auto 0; text-align: left; position: relative; z-index: 2; display: grid; gap: 1rem; }
+.order-form { background: #fbf6e8; border: 2px solid var(--gold); border-radius: 10px; padding: 2rem; scroll-margin-top: 80px; }
+.order-form h3 { margin-bottom: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.row .narrow { max-width: 140px; }
+.order-form .row:first-of-type { grid-template-columns: 1fr 140px; }
+label { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; font-size: .92rem; }
+input, select, textarea { font: inherit; font-weight: 400; padding: .65rem .8rem; border: 1px solid #cdbf98; border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.order-form .btn, .contact-form .btn { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
+.form-note { margin: 0; font-size: .9rem; color: #555; }
+.honey { position: absolute; left: -9999px; }
+.contact-form { max-width: 620px; margin-top: 1.5rem; }
+.contact-form label { color: #f4ead2; }
+.contact-plain { margin-top: 1.5rem; opacity: .85; }
+.thanks { min-height: 100vh; display: grid; place-items: center; text-align: center; }
+.thanks-inner { max-width: 620px; }
+.payid-big { display: inline-block; margin: .5rem 0; font-size: 1.2rem; color: var(--gold-light); word-break: break-all; }
+@media (max-width: 820px) { .row, .order-form .row:first-of-type { grid-template-columns: 1fr; } .row .narrow { max-width: none; } .order-form { padding: 1.4rem; } }

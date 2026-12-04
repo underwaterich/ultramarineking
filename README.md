@@ -52,3 +52,12 @@ Check GitHub's own guide ("Managing a custom domain for your GitHub Pages site")
 ## Credits
 
 Artwork: original tattoo design and line art by Chernade Lenon, colour by Ultramarine King. Fonts: Pinyon Script and Courier Prime, both under the SIL Open Font License (see `assets/fonts`).
+
+## Order and message forms
+
+The pre-order form and the "Say hello" form send straight to your Gmail through FormSubmit (formsubmit.co), a free service. You don't need an account.
+
+- **The first time anyone submits a form,** FormSubmit emails you an activation link. Click it once, then send a test order yourself to check.
+- Each order arrives as a neat table: package, quantity, name, email, address, date paid, and news yes/no.
+- Customers automatically get a thank-you email with your PayID details, and they see a thank-you page with the same details.
+- To change the wording of that automatic email, edit the text after `order-autoresponse` in `render.js`.
